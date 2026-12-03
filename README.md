@@ -1,1 +1,7 @@
 # oop-lab-project-1
+Introduction
+Fintech Education is a web-based scholarship management platform designed to connect talented but financially struggling university students with verified donors. The platform aims to reduce the financial barriers that prevent capable students from continuing their education.
+Students can create verified profiles, apply for available scholarships, and are ranked through a transparent merit-and-need scoring system. This ensures that scholarship opportunities are distributed fairly to students who demonstrate both academic potential and genuine financial need.
+Donors can fund scholarships and monitor the use of their contributions through a real-time impact dashboard. This feature allows donors to track every rupee and understand how their support is helping students achieve their educational goals.
+The intended users of the platform include students, donors, and a small administrative team from an educational institution or welfare organisation. The admin team will manage student verification, scholarship listings, donor records, and overall platform activities.
+This project is important because financial hardship forces many capable students to discontinue their studies. By providing a trustworthy and transparent funding process, Fintech Education encourages more individuals and organisations to donate, ultimately helping deserving students continue their education and build a better future.
