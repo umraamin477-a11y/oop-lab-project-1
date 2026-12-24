@@ -1,0 +1,6 @@
+@FintechEducation2_HostAddress = http://localhost:5046
+
+GET {{FintechEducation2_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
