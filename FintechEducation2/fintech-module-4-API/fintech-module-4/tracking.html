@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Application Status Tracking · Fintech Education</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head>
+
+<body data-page="tracking" data-title="Application Status Tracking">
+  <div class="shell">
+    <aside id="side"></aside>
+    <div class="main">
+      <header id="top"></header>
+      <main>
+        <div class="card"><label class="f">Choose application<select id="sel"></select></label></div>
+        <div id="view"></div>
+      </main>
+    </div>
+  </div>
+  <script>
+    const API = 'http://localhost:5046/api/Applications';
+    const Store = {
+      data: [], _p: null,
+      map(x) { const s = x.student || {}; return { apiId: x.id, id: x.applicationCode, name: s.name || '', sid: s.studentIdNumber || '', dept: s.department || '', sem: s.semester, email: s.email || '', scholarship: x.scholarshipName, date: (x.submittedAt || '').slice(0, 10), cgpa: x.cgpa, att: x.attendance, prev: x.previousPerformance, income: x.monthlyFamilyIncome, members: x.familyMembers, need: x.financialNeedInfo, skills: x.technicalSkills, certs: x.certifications, vol: x.volunteerExperience, extra: x.extracurriculars, status: x.status, remarks: x.reviewRemarks || '' } },
+      load() { return Store._p || (Store._p = fetch(API).then(r => { if (!r.ok) throw 0; return r.json() }).then(l => { Store.data = l.map(Store.map) }).catch(() => { Store.data = []; setTimeout(() => App.toast('Backend se connect nahi ho paya. dotnet run chalayein.', 'bad'), 300) })) },
+      all() { return Store.data },
+      get: id => Store.data.find(a => a.id === id),
+      async call(url, opt) { try { return await fetch(url, opt) } catch (e) { throw new Error('Backend se connect nahi ho paya') } },
+      async submit(d) {
+        const r = await Store.call(API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name: d.name, studentIdNumber: d.sid, email: d.email, department: d.dept, semester: +d.sem, scholarshipName: d.scholarship, cgpa: +d.cgpa, attendance: +d.att, previousPerformance: d.prev, monthlyFamilyIncome: +d.income, familyMembers: +d.members, financialNeedInfo: d.need, technicalSkills: d.skills, certifications: d.certs, volunteerExperience: d.vol, extracurriculars: d.extra }) });
+        if (!r.ok) { let m = 'Error ' + r.status; try { const j = await r.clone().json(); m = Object.values(j.errors || {}).flat().join(' ') || j.title || m } catch (e) { try { m = await r.text() } catch (_) { } } throw new Error(m) }
+        const a = Store.map(await r.json()); Store.data.unshift(a); return a
+      },
+      async setStatus(id, status, remarks) {
+        const a = Store.get(id);
+        const r = await Store.call(API + '/' + a.apiId + '/status', { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ status, remarks }) });
+        if (!r.ok) throw new Error('Status update fail hua'); a.status = status; a.remarks = remarks
+      }
+    };
+
+  </script>
+  <script>
+    /* Transparent, rule-based scoring (no AI). Weights: CGPA 40, Need 30, Attendance 15, Skills 15 */
+    const Scoring = {
+      W: { cgpa: 40, need: 30, att: 15, skills: 15 },
+      count: s => String(s || '').split(',').map(x => x.trim()).filter(Boolean).length,
+      // Need: per-capita monthly income (PKR) -> normalised 0-100
+      needPct(income, members) { const p = income / Math.max(members, 1); return p <= 8000 ? 100 : p <= 15000 ? 80 : p <= 25000 ? 60 : p <= 40000 ? 40 : 20 },
+      // Skills: up to 5 skills x8 + 3 certs x10 + 2 volunteer x10 + 2 extracurricular x5 = 100
+      skillsPct(ns, nc, nv, ne) { return Math.min(ns, 5) * 8 + Math.min(nc, 3) * 10 + Math.min(nv, 2) * 10 + Math.min(ne, 2) * 5 },
+      calcN(v) {
+        const r = x => Math.round(x * 100) / 100;
+        const cgpa = r(v.cgpa / 4 * 40), need = r(Scoring.needPct(v.income, v.members) * .3), att = r(v.att * .15), skills = r(Scoring.skillsPct(v.ns, v.nc, v.nv, v.ne) * .15);
+        return { cgpa, need, att, skills, total: r(cgpa + need + att + skills) }
+      },
+      calc(a) { const c = Scoring.count; return Scoring.calcN({ cgpa: +a.cgpa, att: +a.att, income: +a.income, members: +a.members, ns: c(a.skills), nc: c(a.certs), nv: c(a.vol), ne: c(a.extra) }) }
+    };
+
+  </script>
+  <script>
+    const $ = (s, r = document) => r.querySelector(s);
+    const App = {
+      pages: [['index.html', '🏠', 'Home'], ['dashboard.html', '📊', 'Dashboard'], ['application.html', '📝', 'Apply & Calculator'], ['tracking.html', '🧭', 'Status Tracking'], ['ranking.html', '🏆', 'Applicant Ranking']],
+      badge: s => `<span class="badge b-${s.replace(' ', '')}">${s}</span>`,
+      bar: (l, v, m) => `<div class="bar"><div class="lb"><span>${l}</span><b>${v} / ${m}</b></div><i><u style="width:${v / m * 100}%"></u></i></div>`,
+      toast(m, t) { const e = document.createElement('div'); e.className = 'toast ' + (t || ''); e.textContent = m; document.body.append(e); setTimeout(() => e.remove(), 3000) },
+      modal(html) {
+        const o = document.createElement('div'); o.className = 'ov'; o.innerHTML = `<div class="md" role="dialog">${html}<div class="nav"><span></span><button class="btn ghost" id="mc">Close</button></div></div>`; document.body.append(o);
+        const c = () => o.remove(); $('#mc', o).onclick = c; o.onclick = e => { if (e.target === o) c() }; return o
+      },
+      detail(a) {
+        const s = Scoring.calc(a); return App.modal(`<h2>${a.name}</h2><p style="color:var(--m)">${a.id} · ${a.scholarship}</p><p style="margin:10px 0">${App.badge(a.status)} <small>Submitted ${a.date}</small></p>
+  ${App.bar('CGPA (' + a.cgpa + '/4.00)', s.cgpa, 40)}${App.bar('Financial need', s.need, 30)}${App.bar('Attendance (' + a.att + '%)', s.att, 15)}${App.bar('Skills & activities', s.skills, 15)}
+  <p class="big" style="margin-top:10px">${s.total}<small> / 100</small></p>${a.remarks ? `<p><b>Remarks:</b> ${a.remarks}</p>` : ''}`)
+      },
+      init() {
+        const p = location.pathname.split('/').pop() || 'index.html', t = document.body.dataset.title;
+        $('#side').innerHTML = `<div class="logo">Fintech<b>Edu</b></div>` + App.pages.map(x => `<a href="${x[0]}" class="${x[0] === p ? 'on' : ''}"><span>${x[1]}</span>${x[2]}</a>`).join('');
+        $('#top').innerHTML = `<button class="btn ghost" id="menu" aria-label="Menu">☰</button><h1>${t}</h1><button class="btn ghost" id="rs">Refresh data</button><div class="av">M4</div>`;
+        $('#menu').onclick = () => $('#side').classList.toggle('open');
+        $('#rs').onclick = () => location.reload();
+        const pg = document.body.dataset.page; if (App[pg]) App[pg]()
+      },
+      dashboard() {
+        const d = Store.all(), n = s => d.filter(a => s.includes(a.status)).length, avg = d.length ? (d.reduce((x, a) => x + Scoring.calc(a).total, 0) / d.length).toFixed(1) : 0;
+        $('#stats').innerHTML = [['Total applications', d.length], ['Pending', n(['Submitted', 'Under Review'])], ['Approved', n(['Approved'])], ['Rejected', n(['Rejected'])], ['Average merit score', avg]].map(x => `<div class="stat"><span>${x[0]}</span><b>${x[1]}</b></div>`).join('');
+        const rows = d.slice(0, 8).map(a => `<tr><td>${a.id}</td><td>${a.scholarship}</td><td>${a.date}</td><td><b>${Scoring.calc(a).total}</b></td><td>${App.badge(a.status)}</td><td><button class="btn ghost" data-id="${a.id}">View details</button></td></tr>`).join('');
+        $('#recent').innerHTML = d.length ? `<table><tr><th>Application ID</th><th>Scholarship</th><th>Submitted</th><th>Merit score</th><th>Status</th><th></th></tr>${rows}</table>` : `<div class="empty"><big>📭</big>No applications yet.<br><a class="btn gold" href="application.html">Start an application</a></div>`;
+        document.querySelectorAll('[data-id]').forEach(b => b.onclick = () => App.detail(Store.get(b.dataset.id)));
+        const c = ['Submitted', 'Under Review', 'Approved', 'Rejected'];
+        if (window.Chart) new Chart($('#chart'), { type: 'doughnut', data: { labels: c, datasets: [{ data: c.map(s => n([s])), backgroundColor: ['#2e6bd6', '#d98e0b', '#118a5e', '#cf3f3f'] }] }, options: { plugins: { legend: { position: 'bottom' } } } })
+      },
+      tracking() {
+        const d = Store.all(), sel = $('#sel'); sel.innerHTML = d.map(a => `<option value="${a.id}">${a.id} — ${a.name}</option>`).join('');
+        const q = new URLSearchParams(location.search).get('id'); if (q) sel.value = q;
+        const idx = { Submitted: 0, 'Under Review': 1, Approved: 2, Rejected: 2 };
+        const draw = () => {
+          const a = Store.get(sel.value); if (!a) { $('#view').innerHTML = '<div class="empty"><big>🔎</big>No applications to track.</div>'; return }
+          const i = idx[a.status], rej = a.status === 'Rejected';
+          const st = [['📨', 'Submitted', 'Application received on ' + a.date], ['🔍', 'Under Review', 'Committee is checking documents and score'], [rej ? '✖' : '✔', rej ? 'Rejected' : 'Approved', a.remarks || 'Awaiting decision']];
+          $('#view').innerHTML = `<div class="two"><div class="card"><h3>Timeline</h3><div class="tl">${st.map((s, k) => `<div data-i="${s[0]}" class="${k < i || (k === i && a.status !== 'Submitted' && k === 2) ? 'done' : ''} ${k === i ? 'cur' : ''} ${k === 2 && rej && i === 2 ? 'rej' : ''}"><b>${s[1]}</b>${s[2]}</div>`).join('')}</div></div>
+   <div class="card"><h3>${a.name}</h3><p>${a.id} · ${a.scholarship}</p><p style="margin:8px 0">${App.badge(a.status)}</p><p><b>Score:</b> ${Scoring.calc(a).total}/100</p><p><b>Remarks:</b> ${a.remarks || 'None yet'}</p>
+   <label class="f" style="margin:12px 0">Review remarks<textarea id="rm" rows="2"></textarea></label>
+   <div class="bar-row"><button class="btn" data-s="Under Review">Start review</button><button class="btn ok" data-s="Approved">Approve</button><button class="btn bad" data-s="Rejected">Reject</button><button class="btn ghost" data-s="Submitted">Reset</button></div></div></div>`;
+          document.querySelectorAll('[data-s]').forEach(b => b.onclick = () => { const s = b.dataset.s; Store.setStatus(a.id, s, $('#rm').value.trim() || (s === 'Approved' ? 'Approved by committee.' : s === 'Rejected' ? 'Rejected by committee.' : '')).then(() => { App.toast(a.id + ' is now ' + s); draw() }).catch(e => App.toast(e.message, 'bad')) })
+        };
+        sel.onchange = draw; draw()
+      }
+    };
+    document.addEventListener('DOMContentLoaded', () => Store.load().then(App.init));
+
+  </script>
+</body>
+
+</html>
