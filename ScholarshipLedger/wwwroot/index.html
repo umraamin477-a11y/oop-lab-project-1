@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Module 5 - Donation &amp; Transparent Ledger</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <h1>Donation &amp; Transparent Ledger</h1>
+    <p>Module 5 &ndash; Scholarship Management System <span class="ver">v5</span></p>
+  </header>
+
+  <main>
+    <!-- Summary numbers -->
+    <section class="stats">
+      <div class="stat"><span id="totalRaised">0</span><small>Total raised (Rs.)</small></div>
+      <div class="stat"><span id="totalReleased">0</span><small>Total released (Rs.)</small></div>
+      <div class="stat"><span id="totalBalance">0</span><small>Balance in pools (Rs.)</small></div>
+      <div class="stat"><span id="totalDonors">0</span><small>Active donors</small></div>
+    </section>
+
+    <!-- Pool summary table -->
+    <section class="card">
+      <h2>Scholarship Pools <small class="hint">Click a row to select that pool in the forms below</small></h2>
+      <div class="table-wrap">
+        <table class="fancy">
+          <thead><tr><th>Scholarship</th><th>Raised</th><th>Goal</th><th>Released</th><th>Balance</th><th>Progress</th></tr></thead>
+          <tbody id="poolTable"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <div class="two-col">
+      <!-- Donate -->
+      <section class="card">
+        <h2>Donate to a Pool</h2>
+        <label>Donor name</label>
+        <input id="donorName" type="text" placeholder="e.g. Ali Khan">
+        <label>Scholarship pool</label>
+        <select id="donatePool"></select>
+        <label>Amount (Rs.)</label>
+        <input id="donateAmount" type="number" min="1" placeholder="e.g. 5000">
+        <div class="chips">
+          <button type="button" class="chip" data-amt="500">500</button>
+          <button type="button" class="chip" data-amt="1000">1,000</button>
+          <button type="button" class="chip" data-amt="5000">5,000</button>
+          <button type="button" class="chip" data-amt="10000">10,000</button>
+        </div>
+        <button id="donateBtn">Donate</button>
+      </section>
+
+      <!-- Release -->
+      <section class="card">
+        <h2>Admin: Semester-wise Release</h2>
+        <label>Scholarship pool</label>
+        <select id="releasePool"></select>
+        <label>Student name</label>
+        <input id="studentName" type="text" placeholder="e.g. Sara Ahmed">
+        <label>Semester</label>
+        <select id="semester">
+          <option>Semester 1</option><option>Semester 2</option>
+          <option>Semester 3</option><option>Semester 4</option>
+          <option>Semester 5</option><option>Semester 6</option>
+          <option>Semester 7</option><option>Semester 8</option>
+        </select>
+        <label>Amount (Rs.)</label>
+        <input id="releaseAmount" type="number" min="1" placeholder="e.g. 3000">
+        <button id="releaseBtn">Release Funds</button>
+      </section>
+    </div>
+
+    <!-- Release history table -->
+    <section class="card">
+      <h2>Fund Release History</h2>
+      <div class="table-wrap">
+        <table class="fancy">
+          <thead><tr><th>Block</th><th>Student</th><th>Scholarship</th><th>Semester</th><th>Amount</th><th>Date</th></tr></thead>
+          <tbody id="releaseTable"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Leaderboard -->
+    <section class="card">
+      <h2>Top Donors</h2>
+      <div id="board"></div>
+    </section>
+
+    <!-- Ledger -->
+    <section class="card">
+      <h2>Transparent Ledger <small class="hint">SHA-256 hash chain</small></h2>
+      <div class="buttons">
+        <button id="verifyBtn">Verify Ledger</button>
+        <button id="tamperBtn" class="secondary">Tamper Demo</button>
+        <button id="exportBtn" class="secondary">Export CSV</button>
+        <button id="resetBtn" class="secondary">Reset All Data</button>
+      </div>
+      <p class="msg" id="verifyMsg"></p>
+      <div class="tabs">
+        <button class="tab active" data-f="ALL">All</button>
+        <button class="tab" data-f="DONATION">Donations</button>
+        <button class="tab" data-f="RELEASE">Releases</button>
+      </div>
+      <div id="ledger"></div>
+    </section>
+  </main>
+
+  <div id="toasts"></div>
+  <script src="script.js"></script>
+</body>
+</html>
