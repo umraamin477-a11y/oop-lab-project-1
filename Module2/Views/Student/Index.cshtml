@@ -1,0 +1,43 @@
+@model StudentProfile
+@{ var documents = (List<Document>)ViewBag.Documents; string? status = ViewBag.Status;
+   bool show = ViewBag.HasProfile || Context.Request.Method == "POST"; }
+<div class="card">
+<h2>My Profile @if (status != null) { <span class="badge badge-@status.ToLower()">@(status == "Approved" ? "Verified" : status)</span> }</h2>
+@if (Model.Remarks != null) { <p>Admin remarks: @Model.Remarks</p> }
+<form asp-action="Index" method="post">
+<div asp-validation-summary="All"></div>
+<div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:15px;">
+<div class="form-group"><label>Father's Name *</label>
+<input type="text" name="FatherName"  required class="form-control" value="@(show ? Model.FatherName.ToString() : "")"></div>
+<div class="form-group"><label>CNIC *</label>
+<input type="text" name="Cnic" placeholder="12345-1234567-1" required class="form-control" value="@(show ? Model.Cnic.ToString() : "")"></div>
+<div class="form-group"><label>Institution *</label>
+<input type="text" name="Institution"  required class="form-control" value="@(show ? Model.Institution.ToString() : "")"></div>
+<div class="form-group"><label>Degree Program *</label>
+<input type="text" name="Degree"  required class="form-control" value="@(show ? Model.Degree.ToString() : "")"></div>
+<div class="form-group"><label>Semester *</label>
+<input type="number" name="Semester" min="1" max="12" required class="form-control" value="@(show ? Model.Semester.ToString() : "")"></div>
+<div class="form-group"><label>Current CGPA *</label>
+<input type="number" name="Cgpa" min="0" max="4" step="0.01" required class="form-control" value="@(show ? Model.Cgpa.ToString() : "")"></div>
+<div class="form-group"><label>Family Monthly Income (PKR) *</label>
+<input type="number" name="FamilyIncome" min="0" required class="form-control" value="@(show ? Model.FamilyIncome.ToString() : "")"></div>
+<div class="form-group"><label>Attendance % *</label>
+<input type="number" name="Attendance" min="0" max="100" step="0.01" required class="form-control" value="@(show ? Model.Attendance.ToString() : "")"></div>
+<div class="form-group"><label>Address *</label>
+<input type="text" name="Address"  required class="form-control" value="@(show ? Model.Address.ToString() : "")"></div>
+</div>
+<button type="submit" class="btn btn-success" style="margin-top:15px;">Save Profile</button>
+</form></div>
+@if (ViewBag.HasProfile)
+{
+<div class="card"><h2>Upload Documents</h2>
+<form asp-action="Upload" method="post" enctype="multipart/form-data">
+<div class="form-group"><label>Document Type</label><select name="docType" class="form-control"><option>CNIC</option><option>Transcript</option><option>Income proof</option><option>Fee slip</option><option>Other</option></select></div>
+<div class="form-group" style="margin-top:15px;"><label>Select File (PDF, PNG, JPG, max 5MB)</label>
+<input type="file" name="file" accept=".pdf,.png,.jpg,.jpeg" required class="form-control"></div>
+<button type="submit" class="btn btn-success" style="margin-top:15px;">Upload Document</button>
+</form>
+<table><thead><tr><th>Type</th><th>File</th></tr></thead><tbody>
+@foreach (var d in documents) { <tr><td>@d.DocType</td><td>@d.OriginalName</td></tr> }
+</tbody></table></div>
+}

@@ -1,0 +1,24 @@
+
+<div class="card" style="max-width:400px; margin:0 auto;">
+    <h2>Student Registration</h2>
+    <form asp-action="Register" method="post">
+        <div class="form-group">
+            <label>Full Name *</label>
+            <input type="text" name="fullName" required class="form-control">
+        </div>
+        <div class="form-group" style="margin-top:10px;">
+            <label>Email *</label>
+            <input type="email" name="email" required class="form-control">
+        </div>
+        <div class="form-group" style="margin-top:10px;">
+            <label>Phone</label>
+            <input type="text" name="phone" class="form-control">
+        </div>
+        <div class="form-group" style="margin-top:10px;">
+            <label>Password *</label>
+            <input type="password" name="password" required class="form-control">
+        </div>
+        <button type="submit" class="btn btn-success" style="margin-top:15px; width:100%;">Create Account</button>
+    </form>
+    <p style="margin-top:15px; text-align:center;"><a href="/Account/Login">Already registered? Login</a></p>
+</div>

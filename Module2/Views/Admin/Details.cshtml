@@ -1,0 +1,21 @@
+@model StudentProfile
+<div class="card">
+<h3>@Model.StudentName (@Model.Status)</h3>
+<p>Father: @Model.FatherName<br>CNIC: @Model.Cnic<br>@Model.Degree, @Model.Institution, semester @Model.Semester<br>
+CGPA: @Model.Cgpa<br>Attendance: @Model.Attendance%<br>Family income: Rs @Model.FamilyIncome</p>
+<ul>
+  @foreach (var d in (List<Document>)ViewBag.Documents)
+  {
+    <li>@d.DocType: <a asp-action="Download" asp-route-userId="@d.UserId" asp-route-documentId="@d.DocumentId">@d.OriginalName</a></li>
+  }
+</ul>
+@if (Model.Status == "Pending")
+{
+  <form asp-action="Review" asp-route-id="@Model.UserId" method="post">
+    <textarea name="remarks" class="form-control mb-2" maxlength="500" placeholder="Remarks (required to reject)"></textarea>
+    <button name="approve" value="true" class="btn btn-success">Approve</button>
+    <button name="approve" value="false" class="btn btn-danger">Reject</button>
+  </form>
+}
+<a asp-action="Index">Back to list</a>
+</div>

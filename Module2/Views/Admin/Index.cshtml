@@ -1,0 +1,76 @@
+@model List<StudentProfile>
+@{ Layout = null; }
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Verification Portal - Admin</title>
+    <link rel="stylesheet" href="/css/sverification.css">
+</head>
+<body>
+    <div class="glass-card">
+        <header>
+            <h1>Verification <span>Portal</span></h1>
+            <p>Financial Aid Approval System</p>
+        </header>
+
+        @if (TempData["Message"] != null) { <p>@TempData["Message"]</p> }
+
+        <div class="table-container">
+            <div class="stats-container" style="display:flex; gap:10px; margin-bottom:20px;">
+                <div class="stat-card" style="background:#334155; padding:15px; border-radius:10px; flex:1;">
+                    <h4 style="margin:0; color:#10b981;">Total</h4>
+                    <p style="font-size:20px; margin:5px 0;">@Model.Count</p>
+                </div>
+                <div class="stat-card" style="background:#334155; padding:15px; border-radius:10px; flex:1;">
+                    <h4 style="margin:0; color:#fbbf24;">Pending</h4>
+                    <p style="font-size:20px; margin:5px 0;">@Model.Count(p => p.Status == "Pending")</p>
+                </div>
+            </div>
+
+            <input type="text" id="searchBox" placeholder="Search student name..."
+                   onkeyup="filterTable()"
+                   style="width:100%; padding:10px; margin-bottom:20px;
+                          background:#1e293b; border:1px solid #334155;
+                          color:white; border-radius:8px;">
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Student Name</th>
+                        <th>GPA</th>
+                        <th>Current Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="verifyTable">
+                    @foreach (var p in Model)
+{
+<tr><td><a asp-action="Details" asp-route-id="@p.UserId" style="color:inherit">@p.StudentName</a></td>
+<td><span class="gpa-box">GPA: @p.Cgpa</span></td><td>@p.Status.ToUpper()</td>
+<td><form asp-action="Review" asp-route-id="@p.UserId" method="post" style="display:inline;">
+<input name="remarks" placeholder="Remarks">
+<button type="submit" name="approve" value="true" class="btn-check">Approve</button>
+<button type="submit" name="approve" value="false" class="btn-cross">Reject</button>
+</form></td></tr>
+}
+
+                </tbody>
+            </table>
+        </div>
+
+        
+    </div>
+
+    <script>
+    function filterTable() {
+        let input = document.getElementById('searchBox').value.toLowerCase();
+        let rows = document.getElementById('verifyTable').getElementsByTagName('tr');
+        for (let row of rows) {
+            let name = row.cells[0] ? row.cells[0].textContent.toLowerCase() : '';
+            row.style.display = name.includes(input) ? '' : 'none';
+        }
+    }
+    </script>
+</body>
+</html>
