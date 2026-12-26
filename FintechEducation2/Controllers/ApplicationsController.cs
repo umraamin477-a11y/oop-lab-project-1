@@ -1,4 +1,4 @@
-using FintechEducation2.Data;
+﻿using FintechEducation2.Data;
 using FintechEducation2.Dtos;
 using FintechEducation2.Models;
 using FintechEducation2.Services;
@@ -78,6 +78,7 @@ namespace FintechEducation2.Controllers
         }
 
         // PUT api/applications/5/status
+        [Microsoft.AspNetCore.Authorization.Authorize(AuthenticationSchemes = "Bearer", Roles = "Admin")]
         [HttpPut("{id}/status")]
         public async Task<IActionResult> UpdateStatus(int id, StatusUpdateDto dto)
         {
@@ -94,6 +95,7 @@ namespace FintechEducation2.Controllers
         }
 
         // POST api/applications/5/recalculate  (score dobara nikalna)
+        [Microsoft.AspNetCore.Authorization.Authorize(AuthenticationSchemes = "Bearer", Roles = "Admin")]
         [HttpPost("{id}/recalculate")]
         public async Task<ActionResult<Application>> Recalculate(int id)
         {

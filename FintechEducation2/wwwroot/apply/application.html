@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 
 <head>
@@ -46,7 +46,7 @@
       load() { return Store._p || (Store._p = fetch(API).then(r => { if (!r.ok) throw 0; return r.json() }).then(l => { Store.data = l.map(Store.map) }).catch(() => { Store.data = []; setTimeout(() => App.toast('Backend se connect nahi ho paya. dotnet run chalayein.', 'bad'), 300) })) },
       all() { return Store.data },
       get: id => Store.data.find(a => a.id === id),
-      async call(url, opt) { try { return await fetch(url, opt) } catch (e) { throw new Error('Backend se connect nahi ho paya') } },
+      async call(url, opt) { try { opt = opt || {}; opt.headers = { ...opt.headers, Authorization: 'Bearer ' + localStorage.getItem('token') }; return await fetch(url, opt) } catch (e) { throw new Error('Backend se connect nahi ho paya') } },
       async submit(d) {
         const r = await Store.call(API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name: d.name, studentIdNumber: d.sid, email: d.email, department: d.dept, semester: +d.sem, scholarshipName: d.scholarship, cgpa: +d.cgpa, attendance: +d.att, previousPerformance: d.prev, monthlyFamilyIncome: +d.income, familyMembers: +d.members, financialNeedInfo: d.need, technicalSkills: d.skills, certifications: d.certs, volunteerExperience: d.vol, extracurriculars: d.extra }) });
         if (!r.ok) { let m = 'Error ' + r.status; try { const j = await r.clone().json(); m = Object.values(j.errors || {}).flat().join(' ') || j.title || m } catch (e) { try { m = await r.text() } catch (_) { } } throw new Error(m) }
