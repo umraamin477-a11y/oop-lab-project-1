@@ -1,0 +1,147 @@
+﻿@model List<FINTECHIMPACTDASHBOARD.Models.Scholarship>
+
+@{
+    var searchValue = Context.Request.Query["search"].ToString();
+    var fieldValue = Context.Request.Query["field"].ToString();
+    var amountValue = Context.Request.Query["minAmount"].ToString();
+    var deadlineValue = Context.Request.Query["deadlineBefore"].ToString();
+}
+
+<div class="scholarship-page">
+
+    <div class="scholarship-header">
+        <div>
+            <h2>Scholarship Management</h2>
+            <p>Manage and monitor all scholarship programs.</p>
+        </div>
+
+        <a href="@Url.Action("Create", "Scholarship")"
+           class="scholarship-btn">+ Add Scholarship</a>
+    </div>
+
+    <div class="scholarship-card">
+        <h3>Search & Filters</h3>
+
+        <form action="@Url.Action("Index", "Scholarship")" method="get">
+            <div class="filter-grid">
+
+                <input name="search"
+                       value="@searchValue"
+                       class="form-control"
+                       placeholder="Search scholarship title..." />
+
+                <input name="field"
+                       value="@fieldValue"
+                       class="form-control"
+                       placeholder="Field (e.g. IT)" />
+
+                <input name="minAmount"
+                       value="@amountValue"
+                       type="number"
+                       step="0.01"
+                       class="form-control"
+                       placeholder="Minimum amount" />
+
+                <input name="deadlineBefore"
+                       value="@deadlineValue"
+                       type="date"
+                       class="form-control" />
+
+            </div>
+
+            <button type="submit" class="scholarship-btn">
+                Apply Filters
+            </button>
+
+            <a href="@Url.Action("Index", "Scholarship")"
+               class="btn btn-secondary">Reset</a>
+        </form>
+    </div>
+
+    <div class="scholarship-card">
+        <h3>All Scholarships (@Model.Count)</h3>
+
+        <div class="scholarship-table-wrapper">
+            <table class="scholarship-table">
+                <thead>
+                    <tr>
+                        <th>Title</th>
+                        <th>Field</th>
+                        <th>Amount</th>
+                        <th>Seats</th>
+                        <th>Min CGPA</th>
+                        <th>Deadline</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @foreach (var s in Model)
+                    {
+                        <tr>
+                            <td>@s.Title</td>
+                            <td>@s.Field</td>
+                            <td>@s.Amount.ToString("N2")</td>
+                            <td>@s.Seats</td>
+                            <td>@s.MinCgpa</td>
+                            <td>@s.Deadline.ToString("dd MMM yyyy")</td>
+
+                            <td>
+                                <span class="@(s.IsActive ? "status-active" : "status-inactive")">
+                                    @(s.IsActive ? "Active" : "Inactive")
+                                </span>
+                            </td>
+
+                            <td>
+                                <div class="action-buttons">
+
+                                    <a href="@Url.Action("Edit", "Scholarship", new { id = s.ScholarshipId })"
+                                       class="btn btn-primary">
+                                        Edit
+                                    </a>
+
+                                    <form action="@Url.Action("Toggle", "Scholarship")"
+                                          method="post">
+                                        @Html.AntiForgeryToken()
+
+                                        <input type="hidden"
+                                               name="id"
+                                               value="@s.ScholarshipId" />
+
+                                        <button type="submit" class="btn btn-secondary">
+                                            @(s.IsActive ? "Deactivate" : "Activate")
+                                        </button>
+                                    </form>
+
+                                    <form action="@Url.Action("Delete", "Scholarship")"
+                                          method="post"
+                                          onsubmit="return confirm('Are you sure you want to delete this scholarship?');">
+
+                                        @Html.AntiForgeryToken()
+
+                                        <input type="hidden"
+                                               name="id"
+                                               value="@s.ScholarshipId" />
+
+                                        <button type="submit" class="btn btn-danger">
+                                            Delete
+                                        </button>
+                                    </form>
+
+                                </div>
+                            </td>
+                        </tr>
+                    }
+
+                    @if (Model.Count == 0)
+                    {
+                        <tr>
+                            <td colspan="8">No scholarships found.</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
