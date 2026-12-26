@@ -3,6 +3,7 @@ using System;
 using FintechEducation.Web.Data;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Infrastructure;
+using Microsoft.EntityFrameworkCore.Metadata;
 using Microsoft.EntityFrameworkCore.Migrations;
 using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 
@@ -11,49 +12,55 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace FintechEducation.Web.Migrations;
 
 [DbContext(typeof(AppDbContext))]
-[Migration("20261220013338_AddDonations")]
-partial class _20261220013338_AddDonations
+[Migration("20261226184742_InitialMySql")]
+partial class _20261226184742_InitialMySql
 {
     /// <inheritdoc />
     protected override void BuildTargetModel(ModelBuilder modelBuilder)
     {
 #pragma warning disable 612, 618
-        modelBuilder.HasAnnotation("ProductVersion", "11.0.1");
+        modelBuilder
+            .HasAnnotation("ProductVersion", "11.0.1")
+            .HasAnnotation("Relational:MaxIdentifierLength", 64);
+
+        MySqlModelBuilderExtensions.AutoIncrementColumns(modelBuilder);
 
         modelBuilder.Entity("FintechEducation.Web.Models.Alumni", b =>
             {
-                b.Property<int>("AlumniId")
+                var alumniId = b.Property<int>("AlumniId")
                     .ValueGeneratedOnAdd()
-                    .HasColumnType("INTEGER");
+                    .HasColumnType("int");
+
+                MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(alumniId);
 
                 b.Property<string>("Degree")
                     .IsRequired()
                     .HasMaxLength(100)
-                    .HasColumnType("TEXT");
+                    .HasColumnType("varchar(100)");
 
                 b.Property<string>("FullName")
                     .IsRequired()
                     .HasMaxLength(100)
-                    .HasColumnType("TEXT");
+                    .HasColumnType("varchar(100)");
 
                 b.Property<int>("GraduationYear")
-                    .HasColumnType("INTEGER");
+                    .HasColumnType("int");
 
                 b.Property<bool>("IsDonor")
-                    .HasColumnType("INTEGER");
+                    .HasColumnType("tinyint(1)");
 
                 b.Property<DateTime>("MarkedAsAlumniOn")
-                    .HasColumnType("TEXT");
+                    .HasColumnType("datetime(6)");
 
                 b.Property<int>("StudentProfileId")
-                    .HasColumnType("INTEGER");
+                    .HasColumnType("int");
 
                 b.Property<decimal>("TotalDonated")
                     .HasPrecision(18, 2)
-                    .HasColumnType("TEXT");
+                    .HasColumnType("decimal(18,2)");
 
                 b.Property<int>("UserId")
-                    .HasColumnType("INTEGER");
+                    .HasColumnType("int");
 
                 b.HasKey("AlumniId");
 
@@ -62,30 +69,32 @@ partial class _20261220013338_AddDonations
 
         modelBuilder.Entity("FintechEducation.Web.Models.AlumniInvitation", b =>
             {
-                b.Property<int>("InvitationId")
+                var invitationId = b.Property<int>("InvitationId")
                     .ValueGeneratedOnAdd()
-                    .HasColumnType("INTEGER");
+                    .HasColumnType("int");
+
+                MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(invitationId);
 
                 b.Property<int>("AlumniId")
-                    .HasColumnType("INTEGER");
+                    .HasColumnType("int");
 
                 b.Property<DateTime>("ExpiryDate")
-                    .HasColumnType("TEXT");
+                    .HasColumnType("datetime(6)");
 
                 b.Property<DateTime?>("RespondedDate")
-                    .HasColumnType("TEXT");
+                    .HasColumnType("datetime(6)");
 
                 b.Property<DateTime>("SentDate")
-                    .HasColumnType("TEXT");
+                    .HasColumnType("datetime(6)");
 
                 b.Property<string>("Status")
                     .IsRequired()
                     .HasMaxLength(20)
-                    .HasColumnType("TEXT");
+                    .HasColumnType("varchar(20)");
 
                 b.Property<string>("Token")
                     .IsRequired()
-                    .HasColumnType("TEXT");
+                    .HasColumnType("varchar(255)");
 
                 b.HasKey("InvitationId");
 
@@ -99,37 +108,39 @@ partial class _20261220013338_AddDonations
 
         modelBuilder.Entity("FintechEducation.Web.Models.Donation", b =>
             {
-                b.Property<int>("DonationId")
+                var donationId = b.Property<int>("DonationId")
                     .ValueGeneratedOnAdd()
-                    .HasColumnType("INTEGER");
+                    .HasColumnType("int");
+
+                MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(donationId);
 
                 b.Property<int>("AlumniId")
-                    .HasColumnType("INTEGER");
+                    .HasColumnType("int");
 
                 b.Property<decimal>("Amount")
                     .HasPrecision(18, 2)
-                    .HasColumnType("TEXT");
+                    .HasColumnType("decimal(18,2)");
 
                 b.Property<DateTime>("DonatedOn")
-                    .HasColumnType("TEXT");
+                    .HasColumnType("datetime(6)");
 
                 b.Property<string>("Hash")
                     .IsRequired()
                     .HasMaxLength(64)
-                    .HasColumnType("TEXT");
+                    .HasColumnType("varchar(64)");
 
                 b.Property<bool>("PayItForward")
-                    .HasColumnType("INTEGER");
+                    .HasColumnType("tinyint(1)");
 
                 b.Property<string>("PreviousHash")
                     .IsRequired()
                     .HasMaxLength(64)
-                    .HasColumnType("TEXT");
+                    .HasColumnType("varchar(64)");
 
                 b.Property<string>("Scholarship")
                     .IsRequired()
                     .HasMaxLength(100)
-                    .HasColumnType("TEXT");
+                    .HasColumnType("varchar(100)");
 
                 b.HasKey("DonationId");
 
