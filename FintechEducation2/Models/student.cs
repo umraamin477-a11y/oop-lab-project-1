@@ -2,18 +2,12 @@ using System.ComponentModel.DataAnnotations;
 
 namespace FintechEducation2.Models
 {
-    public class Student
+    public class Student : User
     {
-        public int Id { get; set; }
+        public Student() { Role = "Student"; }
 
-        [Required, StringLength(100)]
-        public string Name { get; set; } = "";
-
-        [Required, EmailAddress, StringLength(150)]
-        public string Email { get; set; } = "";
-
-        [Required, StringLength(40)]
-        public string StudentIdNumber { get; set; } = "";
+        [StringLength(40)]
+        public string? StudentIdNumber { get; set; }
 
         [StringLength(100)]
         public string Department { get; set; } = "";
