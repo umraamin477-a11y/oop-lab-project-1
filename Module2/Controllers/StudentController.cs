@@ -1,7 +1,7 @@
 using System.Security.Claims;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.Data.SqlClient;
+using MySqlConnector;
 using Module2.Models;
 using Module2.Services;
 namespace Module2.Controllers;
@@ -33,7 +33,7 @@ public class StudentController(ProfileService profiles, DocumentService docs) : 
                 TempData["Message"] = "Profile saved. It is waiting for admin verification.";
                 return RedirectToAction("Index");
             }
-            catch (SqlException ex) when (ex.Number is 2601 or 2627)
+            catch (MySqlException ex) when (ex.ErrorCode == MySqlErrorCode.DuplicateKeyEntry)
             {
                 ModelState.AddModelError("Cnic", "This CNIC is already registered.");
             }
