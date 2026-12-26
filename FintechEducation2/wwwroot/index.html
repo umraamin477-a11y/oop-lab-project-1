@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FinTech Education</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <header>
+        <div class="navbar">
+            <div class="logo">
+                <div class="logo-img"></div>
+                <div class="logo-text"><p>FinTech Education</p></div>
+            </div>
+            <div class="navitems">
+                <div class="navlist">
+                    <ul>
+                        <li><a href="#">Notification</a></li>
+                        <li><a href="#about-section">About Us</a></li>
+                        <li><a href="#faq-description">FAQ's</a></li>
+                        <li><a href="#">Mentorship</a></li>
+                        <li><a href="#">Analytics</a></li>
+                        <li><a href="#contact-section">Contact Us</a></li>
+                    </ul>
+                </div>
+                <div class="dropdown">
+                    <a class="btn btn-secondary dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Login</a>
+                    <ul class="dropdown-menu">
+                        <li><a class="dropdown-item" href="auth/admin/login.html">Admin Login</a></li>
+                        <li><a class="dropdown-item" href="auth/student/login.html">Student Login</a></li>
+                        <li><a class="dropdown-item" href="auth/donor/login.html">Donor Login</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <div class="hero-section">
+            <div class="vedio-container">
+                <video autoplay muted loop playsinline class="bg-video">
+                    <source src="video/my_fintech_video.mp4" type="video/mp4">
+                </video>
+                <div class="video-overlay"></div>
+                <div class="hero-content">
+                    <div class="main-heading">
+                        <p>
+                            <span class="dreams">Empowering Dreams</span><br>
+                            <span class="building">Building Future</span><br>
+                            <span class="para">FinTech Edu programme supports talented and motivated students across Pakistan to achieve their academic goals and become future leaders.</span>
+                        </p>
+                    </div>
+                    <div class="selection">
+                        <div id="merit-based"><div class="img"></div><p>Merit Based Selection</p></div>
+                        <div id="financial-support"><div class="img"></div><p>Financial Support</p></div>
+                        <div id="leadership-development"><div class="img"></div><p>Leadership Development</p></div>
+                        <div id="alumini"><div class="img"></div><p>Strong Alumni</p></div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="about-section">
+                <div class="program-img"></div>
+                <div class="about-program">
+                    <p id="tittle">ABOUT THE PROGRAMME</p>
+                    <big id="inspiration">Investing in potential. Inspiring Change.</big>
+                    <p id="tittle-info">The FinTech Edu Programme is designed to support bright and deserving students who demonstrate Academic Excellence, Leadership Potential and a commitment to create positive change in their communities.</p>
+                    <button id="learn-button">Learn more about us</button>
+                </div>
+            </div>
+
+            <div class="key-benifits">
+                <div id="key"><p>Key Benefits</p></div>
+                <h2 id="scholorship-gain">WHAT OUR SCHOLARSHIP OFFERS</h2>
+                <button class="apply-button" onclick="window.location.href='student/scholarships.html'">Apply Now</button>
+                <div class="key-container">
+                    <div class="tution">
+                        <div id="tution-logo"></div>
+                        <h3 id="heading1">Tuition Coverage</h3>
+                        <p id="para1">Full or partial coverage of tuition fees</p>
+                    </div>
+                    <div class="academic">
+                        <div id="academic-logo"></div>
+                        <h3 id="heading2">Academic Support</h3>
+                        <p id="para2">Access to mentoring and academic resources</p>
+                    </div>
+                    <div class="training">
+                        <div id="training-logo"></div>
+                        <h3 id="heading3">Leadership Training</h3>
+                        <p id="para3">Workshops and training to build leadership skills</p>
+                    </div>
+                    <div class="networking">
+                        <div id="networking-logo"></div>
+                        <h3 id="heading5">Networking</h3>
+                        <p id="para4">Connect with a network of scholars and professionals</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="FAQ">
+                <h4 id="heading4">FAQ Section</h4>
+                <div id="faq-description">Frequently Asked Questions</div>
+
+                <div class="faq-question">
+                    <button class="accordian">How does FinTech Edu ensure secure donations?</button>
+                    <div class="pannel"><p>All donations are verified and processed through admin and educational institutions to ensure transparency and eliminate scams.</p></div>
+                </div>
+                <div class="faq-question">
+                    <button class="accordian">What is micro mentorship?</button>
+                    <div class="pannel"><p>Micro mentorship connects students with experienced seniors and professionals for academic and career guidance.</p></div>
+                </div>
+                <div class="faq-question">
+                    <button class="accordian">Who can apply for support?</button>
+                    <div class="pannel"><p>Talented and motivated students across Pakistan can apply through the FinTech Edu platform.</p></div>
+                </div>
+                <div class="faq-question">
+                    <button class="accordian">Can donors track their contributions?</button>
+                    <div class="pannel"><p>Yes. Donors receive transparent updates and verification reports about fund utilization.</p></div>
+                </div>
+                <div class="faq-question">
+                    <button class="accordian">Do students receive money directly?</button>
+                    <div class="pannel"><p>No. Financial support is transferred through verified institutions or voucher systems for maximum security.</p></div>
+                </div>
+                <div class="faq-question">
+                    <button class="accordian">How are students verified?</button>
+                    <div class="pannel"><p>Our admin team collaborates with educational institutions to verify student records and eligibility.</p></div>
+                </div>
+
+                <div id="contact-section">
+                    <form class="form-container" id="contact-form">
+                        <p class="form-description">For complaint and information, Please fill out the form below.</p>
+                        <div class="form-fields">
+                            <input type="text" name="firstname" placeholder="First Name" required>
+                            <input type="text" name="lastname" placeholder="Last Name" required>
+                            <input type="email" name="email" placeholder="Email" required>
+                            <input type="text" name="phone" placeholder="Phone Number" required>
+                        </div>
+                        <div class="msg-container">
+                            <textarea name="message" id="message" placeholder="MESSAGE" required></textarea>
+                        </div>
+                        <div class="btn-container">
+                            <button type="submit">SUBMIT</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <div class="footer-section">
+        <div id="footer-content">
+            <p>© 2026 FinTech Edu. All rights reserved.</p>
+        </div>
+    </div>
+
+    <script>
+        var acc = document.getElementsByClassName("accordian");
+        for (var i = 0; i < acc.length; i++) {
+            acc[i].addEventListener("click", function () {
+                this.classList.toggle("active");
+                var panel = this.nextElementSibling;
+                panel.style.display = (panel.style.display === "block") ? "none" : "block";
+            });
+        }
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        var contactForm = document.getElementById("contact-form");
+        contactForm.addEventListener("submit", async function (e) {
+            e.preventDefault();
+            var button = contactForm.querySelector("button");
+            button.disabled = true;
+            try {
+                var res = await fetch("/api/contact", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(Object.fromEntries(new FormData(contactForm)))
+                });
+                if (!res.ok) throw new Error(res.status);
+                alert("Message sent! We will contact you soon.");
+                contactForm.reset();
+            } catch (err) {
+                alert("Message send nahi hua. Dobara koshish karein.");
+            } finally {
+                button.disabled = false;
+            }
+        });
+    </script>
+</body>
+</html>

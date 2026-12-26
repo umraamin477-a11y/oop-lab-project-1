@@ -1,4 +1,4 @@
-using System.Security.Claims;
+﻿using System.Security.Claims;
 using System.Text;
 using FintechEducation2.Data;
 using FintechEducation2.Models;
@@ -54,6 +54,8 @@ builder.Services.AddCors(options =>
 });
 
 var app = builder.Build();
+app.UseDefaultFiles();
+app.UseStaticFiles();
 
 using (var scope = app.Services.CreateScope())
 {
