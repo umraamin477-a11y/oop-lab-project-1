@@ -1,0 +1,56 @@
+﻿@model FINTECHIMPACTDASHBOARD.Models.Scholarship
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+
+<div class="scholarship-page">
+    <div class="scholarship-card scholarship-form">
+        <h2>Add New Scholarship</h2>
+        <p>Create a new scholarship program.</p>
+
+        <form asp-action="Create" method="post">
+            <div asp-validation-summary="All" style="color:red"></div>
+
+            <div class="form-group">
+                <label>Scholarship Title</label>
+                <input asp-for="Title" placeholder="Enter scholarship title" required />
+            </div>
+
+            <div class="form-group">
+                <label>Description</label>
+                <textarea asp-for="Description" rows="4"
+                          placeholder="Enter description"></textarea>
+            </div>
+
+            <div class="form-group">
+                <label>Field</label>
+                <input asp-for="Field" placeholder="Enter field" required />
+            </div>
+
+            <div class="form-group">
+                <label>Amount</label>
+                <input asp-for="Amount" type="number" step="0.01" required />
+            </div>
+
+            <div class="form-group">
+                <label>Available Seats</label>
+                <input asp-for="Seats" type="number" min="1" required />
+            </div>
+
+            <div class="form-group">
+                <label>Minimum CGPA</label>
+                <input asp-for="MinCgpa" type="number"
+                       step="0.01" min="0" max="4" required />
+            </div>
+
+            <div class="form-group">
+                <label>Application Deadline</label>
+                <input asp-for="Deadline" type="date" required />
+            </div>
+
+            <button type="submit" class="scholarship-btn">
+                Save Scholarship
+            </button>
+
+            <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+        </form>
+    </div>
+</div>
